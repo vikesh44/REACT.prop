@@ -1,6 +1,8 @@
 import React from "react";
+import { IconButton } from "@mui/material";
+import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 
-function ProductCard({ product }) {
+function ProductCard({ product, onAddToCart }) {
   const { id, name, price, stock } = product;
 
   const cardStyle = {
@@ -13,15 +15,23 @@ function ProductCard({ product }) {
     display: "inline-block",
   };
 
-  React.useEffect(() => {
-    console.log("Product:", product);
-  }, [product]);
+  function handleAddToCart() {
+    onAddToCart(id);
+  }
 
   return (
     <div style={cardStyle}>
       <h3>{name}</h3>
       <p>Price: ₹{price.toFixed(2)}</p>
       <p>Stock: {stock}</p>
+      <IconButton
+        color="primary"
+        aria-label="add to shopping cart"
+        disabled={stock === 0}
+        onClick={handleAddToCart}
+      >
+        <AddShoppingCartIcon />
+      </IconButton>
     </div>
   );
 }

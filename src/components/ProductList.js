@@ -1,7 +1,7 @@
 import React from "react";
 import ProductCard from "./ProductCard";
 
-function ProductList({ products }) {
+function ProductList({ products, onAddToCart }) {
   React.useEffect(() => {
     console.log(products);
   }, [products]);
@@ -9,7 +9,7 @@ function ProductList({ products }) {
   return (
     <div>
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} />
+        <ProductCard key={product.id} product={product} onAddToCart={onAddToCart} />
       ))}
     </div>
   );
